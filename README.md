@@ -1,6 +1,6 @@
 # 向南
 
-这是一个通过 GitHub Pages 提供的加密静态漫游。请用支持 Web Crypto 和 DecompressionStream 的新版浏览器访问。输入密码后，浏览器在本地解密并打开漫游。刷新页面会重新上锁。
+这是一个通过 GitHub Pages 提供的加密静态漫游。请用支持 Web Crypto 和 DecompressionStream 的新版浏览器，通过 HTTPS 访问。普通 HTTP 页面可能无法使用解密功能。输入密码后，浏览器在本地解密并打开漫游。刷新页面会重新上锁。
 
 ## 发布
 
