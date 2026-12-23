@@ -117,7 +117,7 @@ h1{font-size:26px;margin-top:23px}
 const $=id=>document.getElementById(id)
 const btn=$('enter'),pass=$('pass'),form=$('lock'),msg=$('status'),caption=$('caption'),show=$('reveal')
 const unpack=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
-const cfg={"file":"view-10443304adf756.bin","iterations":1800000,"iv":"ZhM38MbslM4LFNfY","nonce":"9N7hFAgWxzmRbtQ7","salt":"awD7dR0BNXTzSR5fkqOOXDmVbyZBycTt","wrapped":"iNcTeXd431xo5fesbFiCgzB7XKvqbTld8fs87NldaJ1FnmTbJtoZQ9tx/itXDz0r"}
+const cfg={"file":"view-1448c2516fc849.bin","iterations":1800000,"iv":"Tfhx0NstQY8CZ59I","nonce":"Z+tmX2vimeItipvH","salt":"9I1ALm3rJkiAufeq1/DO6Mic36RQdZVq","wrapped":"dMPhvYdPiS4OroxcmA4o9sBhIiSlj35KhAE7pN7meVNMXrBpil8KLbDda9J3Hl6l"}
 const context=new TextEncoder().encode('south-home/version1')
 const value=(name)=>unpack(cfg[name])
 const decrypt=(iv,key,bytes)=>crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:context},key,bytes)
