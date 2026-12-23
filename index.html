@@ -5,183 +5,86 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f4f0e9">
-<title>向南 · 私人漫游</title>
+<meta name="theme-color" content="#f5f1eb">
 <link rel="icon" href="data:,">
+<title>光启云境 · 新家漫游</title>
 <style>
-:root{color-scheme:light;--ink:#353229;--rust:#9a5135;--muted:#766c60;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink)}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 20% 10%,#fffdf7 0,transparent 58%),linear-gradient(125deg,#f2eee7,#e6dfd4);min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:28px 20px}
-main{width:min(870px,100%);border-radius:26px;overflow:hidden;background:#fffdf8;display:grid;grid-template-columns:46% 54%;box-shadow:0 28px 80px -24px #62462f33,0 3px 8px #6449230b}
-.art{position:relative;overflow:hidden;min-height:502px;background:#ded0bc}
-.art svg{position:absolute;display:block;inset:0;height:100%;width:100%}
-form{padding:57px clamp(38px,6.2vw,73px) 36px;align-self:center}
-.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:650;letter-spacing:.16em}
-.brand svg{width:31px;height:31px;color:var(--rust)}
-h1{font-size:clamp(27px,3vw,31px);line-height:1.35;margin:46px 0 10px;font-weight:600;letter-spacing:.025em}
-p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
-.field{background:white;display:flex;align-items:center;border-radius:11px;border:1px solid #d8d1c5;margin:26px 0 13px;height:52px;transition:border-color .16s,box-shadow .16s}
-.field:focus-within{border-color:var(--rust);box-shadow:0 0 0 3px #af725119}
-.field>svg{margin-left:16px;color:var(--muted);width:18px}
-svg{width:20px;height:20px;flex:none}
-input,button{font:inherit;color:inherit;background:transparent;border:none}
-input{padding:0 0 0 11px;letter-spacing:.22em;width:100%;min-width:0;font-size:18px;outline:none;height:100%}
-input::placeholder{font-size:15px;letter-spacing:.02em;color:#898278}
-button{border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
-button:focus-visible{outline:3px solid #b0714b;outline-offset:3px}
-#reveal{color:var(--muted);width:50px;height:100%;flex:none}
-#reveal:hover{color:var(--ink)}
-#enter{width:100%;height:51px;font-size:15px;font-weight:550;color:#fffdf8;background:#423b32;transition:background .2s}
-#enter:hover{background:#604d3e}
-#enter:disabled{opacity:.78;cursor:wait}
-#enter svg{width:18px}
-#status{padding-top:9px;min-height:39px;font-size:13px;color:var(--rust)}
-.note{font-size:12px;line-height:1.6;color:#84796c;margin-top:15px}
-@media(max-width:680px){
-body{padding:18px}
-main{display:block;max-width:415px;border-radius:21px}
-.art{height:clamp(115px,25svh,217px);min-height:0}
-.art svg{height:auto;top:47%;transform:translateY(-47%)}
-form{padding:28px 29px 24px}
-.brand{font-size:17px}.brand svg{width:26px;height:26px}
-h1{font-size:26px;margin-top:23px}
-.field{margin-top:21px}.note{margin-top:0}
-}
-@media(max-height:540px){.art{min-height:0}form{padding-block:22px}h1{margin-top:16px}.note{margin-top:0}}
+body{margin:0;color:#74685b;background:#f5f1eb;font:13px/1.45 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;text-align:center;letter-spacing:.06em}
+main{position:fixed;inset:0;display:grid;place-items:center;padding:20px}
+b{display:block;color:#352d25;font-size:22px;letter-spacing:.18em;margin:0 0 12px}
+#track{display:block;position:relative;width:148px;height:2px;overflow:hidden;border-radius:2px;margin:17px auto;background:#e6ded4}
+#track:before{content:'';position:absolute;left:0;width:43%;height:100%;background:#a45433;animation:travel 1.3s ease-in-out infinite alternate}
+@keyframes travel{to{transform:translateX(135%)}}
+@media(prefers-reduced-motion:reduce){#track:before{animation:none}}
+button{border:0;border-radius:10px;margin-top:18px;padding:10px 22px;background:#423b32;color:#fffdf8;cursor:pointer;font:inherit;font-size:15px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<main>
-<div class="art" aria-hidden="true">
-<svg viewBox="0 0 400 510" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<linearGradient id="wall" x1="0" y1=".4" x2="1" y2=".7"><stop stop-color="#c3a68c"/><stop offset="1" stop-color="#eee2cd"/></linearGradient>
-<linearGradient id="light" x2=".3" y2="1"><stop stop-color="#dedccc"/><stop offset="1" stop-color="#fff1cc"/></linearGradient>
-<linearGradient id="shade"><stop stop-color="#6c4837"/><stop offset="1" stop-color="#d09871"/></linearGradient>
-<linearGradient id="floor" x2=".6" y2="1"><stop stop-color="#ceb59a"/><stop offset="1" stop-color="#ecd8b6"/></linearGradient>
-<clipPath id="arch"><path d="M81 357V184a119 119 0 0 1 238 0v173Z"/></clipPath>
-<path id="leaf" d="M0 0Q8-28 38-22Q31-4 0 0Z"/>
-<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
-</defs>
-<path fill="url(#wall)" d="M0 0h400v510H0Z"/>
-<path fill="#ffedc1" opacity=".45" d="M400 56 0 296v88l400-247Z"/>
-<path fill="#ffedc1" opacity=".38" d="M400 157 0 404h143l257-154Z"/>
-<g clip-path="url(#arch)">
-<path fill="#936849" d="M75 50h246v310H75Z"/>
-<path fill="url(#light)" d="M105 358V180a114 114 0 0 1 228 0v178Z"/>
-<circle cx="249" cy="173" r="41" fill="#da8857"/>
-<path fill="#d2b190" d="M105 257q55-7 112-34t110-21v155H105Z"/>
-<path fill="#929888" d="M105 234Q181 241 216 263T332 259v100H105Z"/>
-<path fill="#696f5e" d="M105 325Q186 280 223 284T323 246v114H105Z"/>
-<path fill="#b37351" d="M105 312h222v55H105Z"/>
-<path fill="#f5debc" d="M105 307h222v6H105Z"/>
-<path fill="#fce5b6" d="M105 348h222v11H105Z"/>
-<path fill="#b79673" d="M80 357l25-9v12Z"/>
-</g>
-<path fill="url(#floor)" d="M0 404h400v106H0Z"/>
-<path fill="#fff0c7" d="M329 404 166 510H0l190-106Z"/>
-<path fill="#f7e6c8" d="M81 357h238l11 12H67Z"/>
-<path fill="#a88061" d="M67 369h263v13H67Z"/>
-<path fill="#ecd4b5" d="M67 382h263l18 16H51Z"/>
-<path fill="#936549" d="M51 398h297v14H51Z"/>
-<path fill="#fff1c9" d="m276 369 38-12h5l11 12Z"/>
-<path fill="#a58669" opacity=".57" d="m51 412 297 0-207 48H0v-24Z"/>
-<ellipse cx="90" cy="427" rx="80" ry="9" fill="#70543d" opacity=".48"/>
-<g stroke="#545743" stroke-width="2.3" fill="none"><path d="M100 399Q105 304 131 266T140 222M110 339Q90 293 47 265M120 296l60-12M93 312Q74 278 85 246"/></g>
-<g fill="#4d5946"><use href="#leaf" transform="translate(129 269) rotate(-15)"/><use href="#leaf" transform="translate(140 239) scale(-.86 1) rotate(42)"/><use href="#leaf" transform="translate(150 288) rotate(22)"/><use href="#leaf" transform="translate(132 293) rotate(-22)"/><use href="#leaf" transform="translate(78 287) scale(-1.1 .8) rotate(-8)"/><use href="#leaf" transform="translate(73 285) scale(-.86 .96) rotate(30)"/><use href="#leaf" transform="translate(92 310) scale(-1 1) rotate(-35)"/><use href="#leaf" transform="translate(108 335) rotate(-9)"/></g>
-<g fill="#77784c"><use href="#leaf" transform="translate(80 273) rotate(95) scale(-1 .8)"/><use href="#leaf" transform="translate(89 265) rotate(-25) scale(.7 1)"/><use href="#leaf" transform="translate(139 248) rotate(-22) scale(.85 .9)"/><use href="#leaf" transform="translate(105 335) scale(-1.15 .85) rotate(-18)"/><use href="#leaf" transform="translate(118 301) scale(-.8 .75) rotate(30)"/></g>
-<path fill="url(#shade)" d="M85 352h33v18q39 24 10 55q-23 10-53 0-28-33 10-55Z"/>
-<ellipse fill="#49382a" cx="101.5" cy="352" rx="16.5" ry="3"/>
-<path filter="url(#grain)" opacity=".14" d="M0 0h400v510H0Z"/>
-</svg>
-</div>
-<form id="lock" autocomplete="off">
-<div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 30V17C4 9 9.8 4 17.8 4S32 9 32 17V30Z"/><path d="M10 30V17c0-5 3.5-8 8-8M4 25l13-7 15 8m-22 .5 7-3.6 14 7" stroke-width="1.4"/><circle cx="23.7" cy="14.2" r="3.3"/></svg>向南</div>
-<h1>欢迎回家</h1>
-<p>输入访问密码，进入新家的 3D 漫游。</p>
-<div class="field">
-<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-<input id="pass" type="password" placeholder="访问密码" required inputmode="numeric" autocomplete="off" maxlength="128" aria-label="访问密码" aria-describedby="status">
-<button id="reveal" type="button" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.1"/><path id="slash" d="M3 3 21 21" opacity="0"/></svg></button>
-</div>
-<button id="enter" type="submit"><span id="caption">进入漫游</span><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-<p role="status" aria-live="polite" id="status"></p>
-<p class="note">密码只在此设备上验证，刷新页面后需重新输入。</p>
+<main><div>
+<b>光启云境</b>
+<div id="stageText" role="status">正在载入全屋漫游</div>
+<span id="track"></span>
+<button id="retry" hidden>重新加载</button>
 <noscript>请启用 JavaScript 查看漫游。</noscript>
-</form>
-</main>
-
+</div></main>
 <script>
-(()=>{
-'use strict'
-const $=id=>document.getElementById(id)
-const btn=$('enter'),pass=$('pass'),form=$('lock'),msg=$('status'),caption=$('caption'),show=$('reveal')
-const unpack=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
-const cfg={"file":"view-45795fca56959c.bin","iterations":1800000,"length":5515090,"iv":"mMzskXZ9VgSSs8h2","nonce":"Ln+xIjN+g6e8GoW1","salt":"NUfWO5SLKPTmOggVWalRzma75BgOn2Nj","wrapped":"MdnuM/yts42etyuZSCeeVos0y30CgdYEl5/lI9zijSb50FW8i6x3j7EFwxwNDisr"}
-const context=new TextEncoder().encode('south-home/version1')
-const value=(name)=>unpack(cfg[name])
-const decrypt=(iv,key,bytes)=>crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:context},key,bytes)
-async function unwrap(secret){
-  const seed=await crypto.subtle.importKey('raw',new TextEncoder().encode(secret),'PBKDF2',false,['deriveKey'])
-  const protector=await crypto.subtle.deriveKey({name:'PBKDF2',salt:value('salt'),iterations:cfg.iterations,hash:'SHA-256'},seed,{name:'AES-GCM',length:256},false,['decrypt'])
-  const key=await decrypt(value('nonce'),protector,value('wrapped'))
-  return crypto.subtle.importKey('raw',key,'AES-GCM',false,['decrypt'])
-}
-async function readPayload(){
-  if($('bundle'))return unpack($('bundle').textContent.trim())
-  const response=await fetch(new URL(cfg.file,location.href),{credentials:'omit',referrerPolicy:'no-referrer'})
-  if(!response.ok)throw Error(response.status===404?'expired':'fetch')
-  return response.arrayBuffer()
-}
-async function restore(key){
-  const bytes=await readPayload()
-  if(bytes.byteLength!==cfg.length)throw Error('truncated')
-  const data=await decrypt(value('iv'),key,bytes)
-  const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array(data));c.close()}}).pipeThrough(new DecompressionStream('gzip'))
-  return new Response(stream).text()
-}
-show.addEventListener('click',()=>{
- const hidden=pass.type==='password'
- pass.type=hidden?'text':'password'
- show.setAttribute('aria-pressed',String(hidden))
- show.setAttribute('aria-label',hidden?'隐藏密码':'显示密码')
- $('slash').setAttribute('opacity',hidden?'1':'0')
- pass.focus()
-})
-form.addEventListener('submit',async e=>{
- e.preventDefault()
- if(btn.disabled||!pass.value)return
- if(!globalThis.crypto?.subtle||typeof DecompressionStream==='undefined'){
-  msg.textContent='请使用新版 Safari、Chrome 或 Edge 打开此页。'
-  return
- }
- btn.disabled=pass.disabled=show.disabled=true
- msg.textContent=''
- caption.textContent='正在验证…'
- let unlocked=false
- try{
-  const key=await unwrap(pass.value)
-  unlocked=true
-  pass.value=''
-  caption.textContent='正在打开新家…'
-  const html=await restore(key)
-  const url=location.href
-  document.open()
-  if(url!==location.href)history.replaceState(null,'',url)
-  document.write(html)
-  document.close()
-  window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
- }catch(error){
-  pass.value=''
-  if(!unlocked)msg.textContent='密码不正确，请重新输入。'
-  else if(error.message==='expired')msg.textContent='此版本的漫游文件已下线，请重新打开最新链接。'
-  else if(error.message==='truncated')msg.textContent='漫游文件不完整，请重新下载或刷新后重试。'
-  else msg.textContent='密码已通过，但漫游文件未能打开。请重试或使用离线版。'
-  caption.textContent='进入漫游'
-  btn.disabled=pass.disabled=show.disabled=false
-  pass.focus()
- }
-})
+(async()=>{
+  'use strict'
+  if(location.protocol==='http:'&&!window.isSecureContext){
+    const url=new URL(location.href)
+    url.protocol='https:'
+    location.replace(url)
+    return
+  }
+  const cfg={"file":"view-f2e8092f4fa377.bin","length":5515158,"key":"oORlI5uNLRmuqN9uF8JNNsInI3Kyas7D3bu6+KrSiDE=","iv":"FFVZ4Vcd5aQECJAN"}
+  const text=document.getElementById('stageText')
+  const retry=document.getElementById('retry')
+  function fail(message){
+    text.textContent=message
+    document.getElementById('track').hidden=true
+    retry.hidden=false
+    retry.onclick=()=>{
+      const url=new URL(location.href)
+      url.searchParams.set('v',Date.now())
+      location.replace(url)
+    }
+  }
+  if(!window.crypto?.subtle||typeof DecompressionStream==='undefined'){
+    fail('请使用支持网页解压的新版 Safari、Chrome 或 Edge 打开。')
+    return
+  }
+  const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+  async function download(reload){
+    const r=await fetch(new URL(cfg.file,location.href),{
+      credentials:'omit',referrerPolicy:'no-referrer',cache:reload?'reload':'default'
+    })
+    if(!r.ok)throw Error(r.status===404?'expired':'network')
+    const bytes=await r.arrayBuffer()
+    if(bytes.byteLength!==cfg.length)throw Error('incomplete')
+    return bytes
+  }
+  let bytes
+  try{
+    bytes=await download(false).catch(()=>download(true))
+  }catch(error){
+    fail(error.message==='expired'?'此版本已更新，请重新加载。':error.message==='incomplete'?'漫游文件未完整下载，请重新加载。':'暂时无法下载漫游，请检查网络后重试。')
+    return
+  }
+  try{
+    // The viewing key is intentionally public. This package is not access control.
+    const key=await crypto.subtle.importKey('raw',unpack(cfg.key),'AES-GCM',false,['decrypt'])
+    const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(cfg.iv)},key,bytes)
+    const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array(data));c.close()}})
+    const html=await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).text()
+    const url=location.href
+    document.open()
+    if(url!==location.href)history.replaceState(null,'',url)
+    document.write(html)
+    document.close()
+  }catch{
+    fail('无法打开漫游文件，请重新加载或使用离线版。')
+  }
 })()
 </script>
 </body>
