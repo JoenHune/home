@@ -117,7 +117,7 @@ h1{font-size:26px;margin-top:23px}
 const $=id=>document.getElementById(id)
 const btn=$('enter'),pass=$('pass'),form=$('lock'),msg=$('status'),caption=$('caption'),show=$('reveal')
 const unpack=s=>Uint8Array.from(atob(s),v=>v.charCodeAt(0))
-const cfg={"file":"view-1448c2516fc849.bin","iterations":1800000,"iv":"Tfhx0NstQY8CZ59I","nonce":"Z+tmX2vimeItipvH","salt":"9I1ALm3rJkiAufeq1/DO6Mic36RQdZVq","wrapped":"dMPhvYdPiS4OroxcmA4o9sBhIiSlj35KhAE7pN7meVNMXrBpil8KLbDda9J3Hl6l"}
+const cfg={"file":"view-45795fca56959c.bin","iterations":1800000,"length":5515090,"iv":"mMzskXZ9VgSSs8h2","nonce":"Ln+xIjN+g6e8GoW1","salt":"NUfWO5SLKPTmOggVWalRzma75BgOn2Nj","wrapped":"MdnuM/yts42etyuZSCeeVos0y30CgdYEl5/lI9zijSb50FW8i6x3j7EFwxwNDisr"}
 const context=new TextEncoder().encode('south-home/version1')
 const value=(name)=>unpack(cfg[name])
 const decrypt=(iv,key,bytes)=>crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:context},key,bytes)
@@ -130,12 +130,14 @@ async function unwrap(secret){
 async function readPayload(){
   if($('bundle'))return unpack($('bundle').textContent.trim())
   const response=await fetch(new URL(cfg.file,location.href),{credentials:'omit',referrerPolicy:'no-referrer'})
-  if(!response.ok)throw Error('fetch')
+  if(!response.ok)throw Error(response.status===404?'expired':'fetch')
   return response.arrayBuffer()
 }
 async function restore(key){
-  const data=await decrypt(value('iv'),key,await readPayload())
-  const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const bytes=await readPayload()
+  if(bytes.byteLength!==cfg.length)throw Error('truncated')
+  const data=await decrypt(value('iv'),key,bytes)
+  const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array(data));c.close()}}).pipeThrough(new DecompressionStream('gzip'))
   return new Response(stream).text()
 }
 show.addEventListener('click',()=>{
@@ -171,7 +173,10 @@ form.addEventListener('submit',async e=>{
   window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()})
  }catch(error){
   pass.value=''
-  msg.textContent=unlocked?'漫游加载失败，请检查网络后刷新重试。':'密码不正确，请重新输入。'
+  if(!unlocked)msg.textContent='密码不正确，请重新输入。'
+  else if(error.message==='expired')msg.textContent='此版本的漫游文件已下线，请重新打开最新链接。'
+  else if(error.message==='truncated')msg.textContent='漫游文件不完整，请重新下载或刷新后重试。'
+  else msg.textContent='密码已通过，但漫游文件未能打开。请重试或使用离线版。'
   caption.textContent='进入漫游'
   btn.disabled=pass.disabled=show.disabled=false
   pass.focus()
