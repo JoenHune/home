@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f1eb">
+<link rel="icon" href="data:,">
+<title>光启云境 · 尺度实验</title>
+<style>
+body{margin:0;color:#74685b;background:#f5f1eb;font:13px/1.45 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;text-align:center;letter-spacing:.06em}
+main{position:fixed;inset:0;display:grid;place-items:center;padding:20px}
+b{display:block;color:#352d25;font-size:22px;letter-spacing:.18em;margin:0 0 12px}
+#track{display:block;position:relative;width:148px;height:2px;overflow:hidden;border-radius:2px;margin:17px auto;background:#e6ded4}
+#track:before{content:'';position:absolute;left:0;width:43%;height:100%;background:#a45433;animation:travel 1.3s ease-in-out infinite alternate}
+@keyframes travel{to{transform:translateX(135%)}}
+@media(prefers-reduced-motion:reduce){#track:before{animation:none}}
+button{border:0;border-radius:10px;margin-top:18px;padding:10px 22px;background:#423b32;color:#fffdf8;cursor:pointer;font:inherit;font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main><div>
+<b>光启云境</b>
+<div id="stageText" role="status">正在载入尺度实验</div>
+<span id="track"></span>
+<button id="retry" hidden>重新加载</button>
+<noscript>请启用 JavaScript 查看漫游。</noscript>
+</div></main>
+<script>
+(async()=>{
+  'use strict'
+  if(location.protocol==='http:'&&!window.isSecureContext){
+    const url=new URL(location.href)
+    url.protocol='https:'
+    location.replace(url)
+    return
+  }
+  const cfg={"file":"view-46efde48839657.bin","length":4084679,"key":"LL7kiLYhGy7z9873INQcPj1nZyPVVgJ/DdMWhkQsaZo=","iv":"apHJ2J7t3geHzZg3"}
+  const text=document.getElementById('stageText')
+  const retry=document.getElementById('retry')
+  function fail(message){
+    text.textContent=message
+    document.getElementById('track').hidden=true
+    retry.hidden=false
+    retry.onclick=()=>{
+      const url=new URL(location.href)
+      url.searchParams.set('v',Date.now())
+      location.replace(url)
+    }
+  }
+  if(!window.crypto?.subtle||typeof DecompressionStream==='undefined'){
+    fail('请使用支持网页解压的新版 Safari、Chrome 或 Edge 打开。')
+    return
+  }
+  const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+  async function download(reload){
+    const r=await fetch(new URL(cfg.file,location.href),{
+      credentials:'omit',referrerPolicy:'no-referrer',cache:reload?'reload':'default'
+    })
+    if(!r.ok)throw Error(r.status===404?'expired':'network')
+    const bytes=await r.arrayBuffer()
+    if(bytes.byteLength!==cfg.length)throw Error('incomplete')
+    return bytes
+  }
+  let bytes
+  try{
+    bytes=await download(false).catch(()=>download(true))
+  }catch(error){
+    fail(error.message==='expired'?'此版本已更新，请重新加载。':error.message==='incomplete'?'漫游文件未完整下载，请重新加载。':'暂时无法下载漫游，请检查网络后重试。')
+    return
+  }
+  try{
+    // The viewing key is intentionally public. This package is not access control.
+    const key=await crypto.subtle.importKey('raw',unpack(cfg.key),'AES-GCM',false,['decrypt'])
+    const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:unpack(cfg.iv)},key,bytes)
+    const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array(data));c.close()}})
+    const html=await new Response(stream.pipeThrough(new DecompressionStream('gzip'))).text()
+    const url=location.href
+    document.open()
+    if(url!==location.href)history.replaceState(null,'',url)
+    document.write(html)
+    document.close()
+  }catch{
+    fail('无法打开漫游文件，请重新加载或使用离线版。')
+  }
+})()
+</script>
+</body>
+</html>
